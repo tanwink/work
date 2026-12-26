@@ -225,6 +225,6 @@ CPU 为 Intel 酷睿 8 核、内存 16 GB、Windows 11、Python 3.13。图谱与
 
 **附：项目地址与演示**
 
-- GitHub 仓库：{GITHUB_URL}
+- GitHub 仓库：https://github.com/tanwink/work
 - 系统演示（1 分钟 DEMO 视频）：{DEMO_URL}
 - 复现说明：`python -m src.kg.build_graph`（建图）→ `python scripts/run_w1.py`（全流程）→ `python experiments/run_all.py --split test`（主实验）→ `python webapp/app.py`（演示系统）
