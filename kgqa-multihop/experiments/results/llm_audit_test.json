@@ -1,0 +1,48 @@
+{
+  "split": "test",
+  "n_questions": 20,
+  "false_prune": {
+    "strict": {
+      "pruned": 14,
+      "edges": 40,
+      "rate": 0.35
+    },
+    "loose": {
+      "pruned": 0,
+      "edges": 40,
+      "rate": 0.0
+    }
+  },
+  "wrong_rejection": {
+    "strict": {
+      "rejected": 69,
+      "total": 98,
+      "rate": 0.7041
+    },
+    "loose": {
+      "rejected": 36,
+      "total": 98,
+      "rate": 0.3673
+    }
+  },
+  "ranking": {
+    "n": 13,
+    "top1": 0.5385,
+    "mrr": 0.6949,
+    "saturated": 2,
+    "score_mean": 0.3059
+  },
+  "question_swap_delta": 0.5423,
+  "usage": {
+    "calls": 0,
+    "cache_hits": 413,
+    "fallbacks": 0,
+    "budget_exhausted": 0,
+    "by_role": {},
+    "cache": {
+      "hits": 413,
+      "misses": 0,
+      "hit_rate": 1.0
+    }
+  }
+}

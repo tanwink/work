@@ -1,0 +1,50 @@
+[
+  {
+    "sims": 100,
+    "acc": 0.6333,
+    "expanded": 57.06,
+    "r1": 0.7836,
+    "b_star": 5.48,
+    "generated_per_q": 83.9
+  },
+  {
+    "sims": 200,
+    "acc": 0.8222,
+    "expanded": 85.78,
+    "r1": 0.792,
+    "b_star": 5.76,
+    "generated_per_q": 120.1
+  },
+  {
+    "sims": 500,
+    "acc": 0.9222,
+    "expanded": 143.2,
+    "r1": 0.8218,
+    "b_star": 6.21,
+    "generated_per_q": 186.3
+  },
+  {
+    "sims": 1000,
+    "acc": 0.9444,
+    "expanded": 197.57,
+    "r1": 0.8406,
+    "b_star": 6.55,
+    "generated_per_q": 247.2
+  },
+  {
+    "sims": 2000,
+    "acc": 1.0,
+    "expanded": 246.88,
+    "r1": 0.8474,
+    "b_star": 6.72,
+    "generated_per_q": 299.1
+  },
+  {
+    "sims": 5000,
+    "acc": 1.0,
+    "expanded": 286.18,
+    "r1": 0.8538,
+    "b_star": 6.81,
+    "generated_per_q": 343.0
+  }
+]

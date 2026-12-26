@@ -1,0 +1,43 @@
+{
+  "genome": {
+    "weights": [
+      0.3697,
+      2.7567,
+      -0.6861,
+      -0.1668,
+      0.1119
+    ],
+    "alpha": 0.686
+  },
+  "val": {
+    "fitness": 0.949512,
+    "ratio": 0.1683,
+    "n": 90,
+    "acc": 1.0,
+    "acc_all": 0.1111,
+    "expanded": 15.68,
+    "steps": 2.76,
+    "steps_success": 2.76,
+    "r1": 0.0248,
+    "r2": 0.9781,
+    "b_star": 2.23,
+    "budget_exhausted": 0.0,
+    "llm_calls": 0.0,
+    "elapsed_ms": 0.4
+  },
+  "test": {
+    "n": 90,
+    "acc": 1.0,
+    "acc_all": 0.2,
+    "expanded": 14.73,
+    "steps": 2.76,
+    "steps_success": 2.76,
+    "r1": 0.0196,
+    "r2": 0.9735,
+    "b_star": 2.11,
+    "budget_exhausted": 0.0,
+    "llm_calls": 0.0,
+    "elapsed_ms": 0.4
+  },
+  "generations": 40
+}

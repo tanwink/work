@@ -1,0 +1,4 @@
+config,qid,hop,success,expanded,generated,steps,elapsed_ms,budget_exhausted,found
+C1 BFS,2hop_2A_0001,2,1,19,54,2,0.132,0,Drug:痫愈胶囊
+C1 BFS,2hop_2A_0003,2,1,19,77,2,0.126,0,Drug:别嘌醇片
+C1 BFS,2hop_2A_0004,2,1,20,101,2,0.217,0,Drug:乳块消颗粒

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识图谱多跳推理路径搜索系统</title>
+<style>
+  :root{
+    --bg:#f3f5f9; --card:#ffffff; --ink:#1c2434; --muted:#667085; --line:#e4e8ef;
+    --accent:#2563eb; --accent-soft:#eef4ff; --good:#0f9d6b; --bad:#d64545; --warn:#b7791f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;}
+  header{background:linear-gradient(120deg,#0f2d5c,#1f4e9c 60%,#2f6bd8);color:#fff;padding:26px 28px 22px;}
+  header h1{margin:0 0 6px;font-size:22px;letter-spacing:.5px}
+  header p{margin:0;opacity:.85;font-size:13px}
+  .wrap{max-width:1080px;margin:20px auto 44px;padding:0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+  .row{display:flex;gap:10px}
+  input[type=text]{flex:1;padding:11px 13px;border:1px solid #cfd6e2;border-radius:10px;font-size:15px;outline:none}
+  input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  button{padding:11px 20px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;cursor:pointer}
+  button:disabled{opacity:.55;cursor:default}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fafbfd;
+        color:#3b475c;cursor:pointer}
+  .chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .chip .h{color:var(--muted);margin-right:4px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+  .badge{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:600}
+  .badge.ok{background:#e7f7f0;color:var(--good)}
+  .badge.no{background:#fdeaea;color:var(--bad)}
+  .qtext{font-size:17px;font-weight:600;margin:2px 0 10px;line-height:1.55}
+  h3{font-size:15px;margin:0 0 10px;color:#26324a}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:14px;background:#f8faff;
+         border:1px dashed #cfdcf6;border-radius:12px}
+  .node{background:#fff;border:1px solid #c9d6ee;border-radius:9px;padding:6px 10px;font-size:13.5px;font-weight:600}
+  .node.start{background:#eef4ff;border-color:#9db8f0}
+  .node.answer{background:#e7f7f0;border-color:#8fd9bb;color:#0b6b49}
+  .edge{display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:#5a6c8c;line-height:1.2}
+  .edge .arrow{font-size:15px;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:12.5px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,#5b8def,#2563eb)}
+  .barwrap{display:flex;align-items:center;gap:8px;min-width:150px}
+  .barbg{flex:1;height:8px;background:#edf0f6;border-radius:4px;overflow:hidden}
+  .best{color:var(--good);font-weight:700}
+  .ansline{font-size:13.5px;color:#33405a;margin-top:10px;line-height:1.7}
+  .ansline b{color:#0b6b49}
+  .hint{font-size:12.5px;color:var(--muted)}
+  .err{color:var(--bad);font-size:13.5px}
+  footer{font-size:12px;color:#98a2b3;text-align:center;margin-top:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .kv{font-size:13px;color:#4a5568}
+  .kv b{color:#1c2434}
+</style>
+</head>
+<body>
+<header>
+  <h1>知识图谱多跳推理路径搜索系统</h1>
+  <p>A*/MCTS 状态空间搜索 · 遗传算法优化启发式 · 大模型语义引导 · 规则专家系统 · 路径可溯源</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <label>输入问题（或点下方样例）</label>
+    <div class="row">
+      <input id="q" type="text" placeholder="例如：有大角膜表现的人可能得什么病？这种病的并发症常用什么药？">
+      <button id="go">开始推理</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="result"></div>
+
+  <footer>课程项目演示系统 · 离线运行（不调用外部接口）· 数据：疾病诊断知识图谱</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadSamples(){
+  try{
+    const r = await fetch('/api/samples'); const d = await r.json();
+    const box = $('#chips'); box.innerHTML = '';
+    (d.samples || []).forEach(s => {
+      const el = document.createElement('span');
+      el.className = 'chip';
+      el.innerHTML = `<span class="h">${esc(s.hop)}跳</span>${esc(s.question)}`;
+      el.onclick = () => { $('#q').value = s.question; ask(); };
+      box.appendChild(el);
+    });
+  }catch(e){
+    $('#chips').innerHTML = '<span class="hint">（通过 python webapp/app.py 启动后可使用样例）</span>';
+  }
+}
+
+function pickPrimary(methods){
+  const order = ['A* + GA + 专家规则', 'A* + GA 优化 h', 'A* + 手写 h', 'BFS（盲目搜索）', 'MCTS（200 次模拟预算）'];
+  for(const name of order){
+    const m = methods.find(x => x.name === name && x.success);
+    if(m) return m;
+  }
+  return methods.find(x => x.path && x.path.length) || methods[0];
+}
+
+function render(d){
+  const r = d.result;
+  const methods = r.methods.filter(m => !m.error);
+  const primary = pickPrimary(methods);
+  const okAny = methods.some(m => m.success);
+  const maxExp = Math.max(...methods.map(m => m.expanded || 1));
+
+  let chain = '';
+  if(primary && primary.path && primary.path.length){
+    primary.path.forEach((e, i) => {
+      if(i === 0) chain += `<span class="node start">${esc(e.from)}</span>`;
+      chain += `<span class="edge"><span>${esc(e.rel)}</span><span class="arrow">→</span></span>`;
+      chain += `<span class="node${i === primary.path.length - 1 ? ' answer' : ''}">${esc(e.to)}</span>`;
+    });
+  } else {
+    chain = '<span class="hint">该方法未找到可行路径</span>';
+  }
+
+  let rows = '';
+  methods.forEach(m => {
+    const pct = Math.max(4, Math.round((m.expanded || 0) / maxExp * 100));
+    rows += `<tr>
+      <td>${esc(m.name)}</td>
+      <td>${m.success ? '<span class="badge ok">命中</span>' : '<span class="badge no">未命中</span>'}</td>
+      <td class="num">${m.steps}</td>
+      <td><div class="barwrap"><div class="barbg"><div class="bar" style="width:${pct}%"></div></div>
+          <span class="num">${m.expanded}</span></div></td>
+      <td class="num">${m.generated}</td>
+      <td class="num">${m.elapsed_ms} ms</td>
+      <td class="hint">${esc((m.answers || []).slice(0,3).join('、'))}</td>
+    </tr>`;
+  });
+
+  const ans = primary?.answers?.length ? primary.answers.join('、') : '（无）';
+  $('#result').innerHTML = `
+    <div class="card">
+      <div class="meta">
+        <span class="badge ${okAny ? 'ok' : 'no'}">${okAny ? '推理成功' : '未找到路径'}</span>
+        <span>题号 <b>${esc(r.qid)}</b></span>
+        <span>跳数 <b>${r.hop}</b></span>
+        <span>答案类型 <b>${esc(r.answer_type || '-')}</b></span>
+        <span>主题实体 <b>${esc(r.topic || '-')}</b></span>
+      </div>
+      <div class="qtext">${esc(r.question)}</div>
+      <div class="ansline">预测答案：<b>${esc(ans)}</b>　｜　金标答案：${esc((r.gold || []).join('、'))}</div>
+    </div>
+
+    <div class="card">
+      <h3>推理路径（${esc(primary ? primary.name : '')}）</h3>
+      <div class="chain">${chain}</div>
+      <p class="hint" style="margin:10px 0 0">每一步“实体 —关系→ 实体”均在知识图谱中可查，路径与扩展节点数可复现。</p>
+    </div>
+
+    <div class="card">
+      <h3>搜索内核与增强模块对比（同一题）</h3>
+      <table>
+        <thead><tr><th>配置</th><th>结果</th><th class="num">推理步数</th><th>扩展节点数</th>
+          <th class="num">生成节点</th><th class="num">耗时</th><th>预测答案（前3）</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+async function ask(){
+  const q = $('#q').value.trim();
+  if(!q) return;
+  $('#go').disabled = true;
+  $('#result').innerHTML = '<div class="card"><span class="hint">正在知识图谱上搜索…</span></div>';
+  try{
+    const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({q})});
+    const d = await r.json();
+    if(!d.ok){
+      $('#result').innerHTML = `<div class="card"><div class="err">${esc(d.error || '请求失败')}</div></div>`;
+      return;
+    }
+    render(d);
+  }catch(e){
+    $('#result').innerHTML = `<div class="card"><div class="err">请求失败：${esc(e)}（请确认已用 python webapp/app.py 启动）</div></div>`;
+  }finally{
+    $('#go').disabled = false;
+  }
+}
+
+$('#go').onclick = ask;
+$('#q').addEventListener('keydown', e => { if(e.key === 'Enter') ask(); });
+loadSamples();
+const _q0 = new URLSearchParams(location.search).get('q');
+if(_q0){ $('#q').value = _q0; ask(); }
+</script>
+</body>
+</html>

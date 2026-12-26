@@ -1,0 +1,32 @@
+{
+  "subset": 30,
+  "per_hop": 10,
+  "llm_weight": 1.0,
+  "llm_budget": 40,
+  "C4": {
+    "acc": 1.0,
+    "expanded": 23.13,
+    "b_star": 2.28,
+    "r1": 0.0288
+  },
+  "C6": {
+    "acc": 1.0,
+    "expanded": 15.8,
+    "b_star": 2.11,
+    "r1": 0.019
+  },
+  "usage": {
+    "calls": 841,
+    "cache_hits": 216,
+    "fallbacks": 0,
+    "budget_exhausted": 842,
+    "by_role": {
+      "score": 841
+    },
+    "cache": {
+      "hits": 216,
+      "misses": 841,
+      "hit_rate": 0.2044
+    }
+  }
+}

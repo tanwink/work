@@ -1,0 +1,8 @@
+{
+  "name": "C3 A*-hand",
+  "kernel": "astar",
+  "heuristic": "hand",
+  "alpha": 0.9,
+  "weights": [2.0, 1.0, -0.8, 0.3, -1.5],
+  "max_expanded": 10000
+}

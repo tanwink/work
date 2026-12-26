@@ -1,0 +1,32 @@
+﻿# 原始数据（45MB，可重新下载）
+data/raw/
+
+# 测试临时目录
+.test_work/
+.pytest_tmp/
+.pytest_cache/
+pytest-cache-files-*/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# 日志
+*.log
+
+# 实验产物（保留 csv 与统计，其余忽略）
+experiments/results/*.tmp
+
+# LLM 缓存
+data/cache/
+
+# 本地密钥（绝不提交）
+.env.local
+
+# 视频制作临时产物
+.tools/
+.pylibs/
+.pylibs_dl/
+video/.build/
+video/帧*.png

@@ -1,0 +1,7 @@
+{
+  "name": "C2 A*-null",
+  "kernel": "astar",
+  "heuristic": "null",
+  "alpha": 0.0,
+  "max_expanded": 10000
+}

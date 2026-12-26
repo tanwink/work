@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "total": 5914,
+    "by_type": {
+      "Department": 49,
+      "Disease": 1370,
+      "Drug": 1604,
+      "Examination": 902,
+      "Symptom": 1989
+    }
+  },
+  "triples": {
+    "total": 27821,
+    "by_relation": {
+      "belongs_to": 1369,
+      "contraindication": 1575,
+      "drug_for": 3584,
+      "has_complication": 1596,
+      "has_side_effect": 3208,
+      "has_symptom": 5134,
+      "needs_exam": 2637,
+      "symptom_of": 5134,
+      "treated_by": 3584
+    }
+  },
+  "degree": {
+    "mean": 9.409,
+    "max": 225,
+    "p50": 5,
+    "p90": 20,
+    "p95": 23,
+    "p99": 44,
+    "mean_out_degree_disease": 10.453,
+    "top_hubs": [
+      {
+        "entity": "Department:内科",
+        "type": "Department",
+        "name": "内科",
+        "degree": 225
+      },
+      {
+        "entity": "Symptom:恶心",
+        "type": "Symptom",
+        "name": "恶心",
+        "degree": 183
+      },
+      {
+        "entity": "Symptom:腹痛",
+        "type": "Symptom",
+        "name": "腹痛",
+        "degree": 160
+      },
+      {
+        "entity": "Symptom:呼吸困难",
+        "type": "Symptom",
+        "name": "呼吸困难",
+        "degree": 159
+      },
+      {
+        "entity": "Examination:血常规",
+        "type": "Examination",
+        "name": "血常规",
+        "degree": 143
+      },
+      {
+        "entity": "Department:外科",
+        "type": "Department",
+        "name": "外科",
+        "degree": 127
+      },
+      {
+        "entity": "Symptom:乏力",
+        "type": "Symptom",
+        "name": "乏力",
+        "degree": 117
+      },
+      {
+        "entity": "Symptom:腹泻",
+        "type": "Symptom",
+        "name": "腹泻",
+        "degree": 107
+      },
+      {
+        "entity": "Disease:休克",
+        "type": "Disease",
+        "name": "休克",
+        "degree": 87
+      },
+      {
+        "entity": "Symptom:结节",
+        "type": "Symptom",
+        "name": "结节",
+        "degree": 87
+      }
+    ]
+  },
+  "branching": {
+    "mean_out_degree_all": 4.704,
+    "mean_out_degree_disease": 10.453,
+    "estimated_bfs_leaves_depth4": 11936
+  },
+  "upstream": {
+    "raw": {
+      "records_total": 8808,
+      "records_with_name": 8808,
+      "field_nonempty": {
+        "symptom": 8759,
+        "recommand_drug": 7645,
+        "acompany": 8525,
+        "cure_department": 8807,
+        "check": 8804
+      },
+      "field_items_raw": {
+        "symptom": 54710,
+        "recommand_drug": 59467,
+        "acompany": 12052,
+        "cure_department": 16783,
+        "check": 39531
+      },
+      "field_items_clean": {
+        "symptom": 53913,
+        "recommand_drug": 59456,
+        "acompany": 12024,
+        "cure_department": 16783,
+        "check": 39402
+      }
+    },
+    "types": {
+      "distinct_names": 21555,
+      "polysemous_names": 428,
+      "polysemous_ratio": 0.0199,
+      "polysemous_examples": [
+        [
+          "乳糜尿",
+          [
+            "Disease",
+            "Examination",
+            "Symptom"
+          ]
+        ],
+        [
+          "β-氨基酸尿",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "一氧化碳中毒",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "三尖瓣狭窄",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "上消化道出血",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "上睑下垂",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "下颌后缩",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "不孕不育",
+          [
+            "Department",
+            "Disease"
+          ]
+        ],
+        [
+          "丧偶后适应性障碍",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ],
+        [
+          "中暑",
+          [
+            "Disease",
+            "Symptom"
+          ]
+        ]
+      ]
+    },
+    "triples_full": {
+      "dropped_surface_self_loop": 148,
+      "dropped_empty_head": 0
+    },
+    "subgraph": {
+      "anchors_used": 700,
+      "anchors_with_complication": 700,
+      "entities_in_scope": 8512,
+      "forward_edges": 14320,
+      "inverse_edges": 8718,
+      "capped_relation_instances": 4479,
+      "globally_truncated_edges": 0,
+      "quota": {
+        "has_symptom": 4,
+        "treated_by": 3,
+        "needs_exam": 2,
+        "belongs_to": 1,
+        "has_complication": 3
+      }
+    },
+    "components": {
+      "components": 1,
+      "largest_component": 5914,
+      "dropped_components": 0,
+      "dropped_entities": 0
+    },
+    "synthetic": {
+      "rules": {
+        "has_side_effect": "从图谱症状中均匀采样，排除该药所治疾病的症状（每药至多 2 条）",
+        "contraindication": "取该药所治疾病的并发症，作为该药的禁忌症（每药至多 1 条）"
+      },
+      "side_effect_edges": 3208,
+      "contraindication_edges": 1575,
+      "added": 4783,
+      "distinct_side_effect_targets": 1578,
+      "drugs_with_side_effect": 1604,
+      "drugs_with_contraindication": 1575
+    },
+    "full_graph": {
+      "distinct_names": 21555,
+      "typed_entities": 21984,
+      "triples": 294697
+    },
+    "config": {
+      "seed": 42,
+      "n_anchors": 700,
+      "max_symptoms": 4,
+      "max_drugs": 3,
+      "max_exams": 2,
+      "max_depts": 1,
+      "max_complications": 3,
+      "max_out_degree": 150,
+      "min_component": 5,
+      "synthetic_side_effects": 2,
+      "synthetic_contraindications": 1
+    }
+  },
+  "files": {
+    "kg": "data\\processed\\kg.jsonl",
+    "entities": "data\\processed\\entities.jsonl",
+    "kg_lines": 27821,
+    "entity_lines": 5914
+  }
+}

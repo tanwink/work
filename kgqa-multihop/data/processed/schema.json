@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.1",
+  "entity_types": [
+    {
+      "name": "Disease",
+      "priority": 0
+    },
+    {
+      "name": "Drug",
+      "priority": 1
+    },
+    {
+      "name": "Symptom",
+      "priority": 2
+    },
+    {
+      "name": "Department",
+      "priority": 3
+    },
+    {
+      "name": "Examination",
+      "priority": 4
+    }
+  ],
+  "relations": [
+    {
+      "name": "has_symptom",
+      "head": "Disease",
+      "tail": "Symptom",
+      "source_field": "symptom",
+      "label": "症状",
+      "derived": false,
+      "synthetic": false
+    },
+    {
+      "name": "treated_by",
+      "head": "Disease",
+      "tail": "Drug",
+      "source_field": "recommand_drug",
+      "label": "常用药",
+      "derived": false,
+      "synthetic": false
+    },
+    {
+      "name": "has_complication",
+      "head": "Disease",
+      "tail": "Disease",
+      "source_field": "acompany",
+      "label": "并发症",
+      "derived": false,
+      "synthetic": false
+    },
+    {
+      "name": "belongs_to",
+      "head": "Disease",
+      "tail": "Department",
+      "source_field": "cure_department",
+      "label": "就诊科室",
+      "derived": false,
+      "synthetic": false
+    },
+    {
+      "name": "needs_exam",
+      "head": "Disease",
+      "tail": "Examination",
+      "source_field": "check",
+      "label": "检查项目",
+      "derived": false,
+      "synthetic": false
+    },
+    {
+      "name": "symptom_of",
+      "head": "Symptom",
+      "tail": "Disease",
+      "source_field": "symptom",
+      "label": "所属疾病",
+      "derived": true,
+      "synthetic": false
+    },
+    {
+      "name": "drug_for",
+      "head": "Drug",
+      "tail": "Disease",
+      "source_field": "recommand_drug",
+      "label": "适应症",
+      "derived": true,
+      "synthetic": false
+    },
+    {
+      "name": "has_side_effect",
+      "head": "Drug",
+      "tail": "Symptom",
+      "source_field": "synthetic",
+      "label": "副作用",
+      "derived": false,
+      "synthetic": true
+    },
+    {
+      "name": "contraindication",
+      "head": "Drug",
+      "tail": "Disease",
+      "source_field": "synthetic",
+      "label": "禁忌症",
+      "derived": false,
+      "synthetic": true
+    }
+  ],
+  "inverse_of": {
+    "symptom_of": "has_symptom",
+    "drug_for": "treated_by"
+  },
+  "field_to_relation": {
+    "symptom": {
+      "relation": "has_symptom",
+      "target_type": "Symptom"
+    },
+    "recommand_drug": {
+      "relation": "treated_by",
+      "target_type": "Drug"
+    },
+    "acompany": {
+      "relation": "has_complication",
+      "target_type": "Disease"
+    },
+    "cure_department": {
+      "relation": "belongs_to",
+      "target_type": "Department"
+    },
+    "check": {
+      "relation": "needs_exam",
+      "target_type": "Examination"
+    }
+  },
+  "cleaning": {
+    "noise_names": [
+      "",
+      "-",
+      "/",
+      "nan",
+      "none",
+      "null",
+      "—",
+      "不详",
+      "其他",
+      "其它",
+      "无",
+      "暂无",
+      "未知"
+    ],
+    "manual_blacklist": [
+      "医师",
+      "医生",
+      "岳晗",
+      "栗东",
+      "衣玉品",
+      "驻站医"
+    ],
+    "max_name_len": 24,
+    "normalization": "NFKC + strip",
+    "drop_rules": [
+      "空 / 噪声词 / 人工黑名单",
+      "长度 > max_name_len",
+      "含句末标点（句子片段）",
+      "括号不成对或以左括号结尾（截断片段）"
+    ]
+  }
+}

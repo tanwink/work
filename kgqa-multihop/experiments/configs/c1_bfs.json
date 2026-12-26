@@ -1,0 +1,7 @@
+{
+  "name": "C1 BFS",
+  "kernel": "bfs",
+  "heuristic": "null",
+  "alpha": 0.0,
+  "max_expanded": 10000
+}

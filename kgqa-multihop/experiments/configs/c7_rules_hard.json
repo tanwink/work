@@ -1,0 +1,10 @@
+{
+  "name": "C7 规则+GA",
+  "kernel": "astar",
+  "heuristic": "hand",
+  "alpha": 0.686,
+  "weights": [0.3697, 2.7567, -0.6861, -0.1668, 0.1119],
+  "rules": true,
+  "rules_soft": false,
+  "max_expanded": 10000
+}

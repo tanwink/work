@@ -1,0 +1,10 @@
+{
+  "name": "C5 A*-GA+ML",
+  "kernel": "astar",
+  "heuristic": "ml",
+  "alpha": 0.686,
+  "weights": [0.3697, 2.7567, -0.6861, -0.1668, 0.1119],
+  "ml_model": "models/path_value.joblib",
+  "ml_weight": 0.3,
+  "max_expanded": 10000
+}
